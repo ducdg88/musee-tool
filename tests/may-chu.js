@@ -114,11 +114,22 @@ async function cho(viec, ten, ms = 25000) {
     const moThem = (them, xong) => new Promise((ok) => {
       const q = spawn(process.execPath, [path.join(GOC, 'server.js')], { windowsHide: true, env: { ...process.env, MUSEE_PORT: cong, MUSEE_DATA_DIR: path.join(app, 'data'), MUSEE_LIB_DIR: '', MUSEE_MO_TRANG: 'thu', ...them } });
       const hen = setTimeout(() => q.kill(), 25000);
-      let chu = ''; q.stdout.on('data', (d) => { chu += d; if (xong) xong(chu); }); q.on('close', (ma) => { clearTimeout(hen); ok({ ma, chu }); });
+      let chu = ''; q.stdout.on('data', (d) => { chu += d; if (xong) xong(chu); }); q.stderr.on('data', (d) => { chu += d; }); q.on('close', (ma) => { clearTimeout(hen); ok({ ma, chu }); });
     });
     // cùng dữ liệu, cùng cổng hay khác cổng đều không được chạy thêm app thứ hai
     const cungKho = await Promise.all([moThem({}), moThem({ MUSEE_PORT: await congTrong() })]);
     for (const h of cungKho) assert(h.ma === 0 && /đang chạy sẵn/.test(h.chu), 'mở lần hai cùng dữ liệu');
+    // cùng thư mục nhưng đi qua lối tắt (junction)
+    fs.symlinkSync(path.join(app, 'data'), path.join(nha, 'loi-tat'), 'junction');
+    const quaLoiTat = await moThem({ MUSEE_DATA_DIR: path.join(nha, 'loi-tat'), MUSEE_PORT: await congTrong() });
+    assert(quaLoiTat.ma === 0 && /đang chạy sẵn/.test(quaLoiTat.chu), 'lối tắt vẫn nhận ra cùng dữ liệu');
+    fs.rmdirSync(path.join(nha, 'loi-tat'));
+    // bản 1.0.0 (không có khoá) đang chạy: dừng và bảo tắt, không chạy song song
+    const ban1 = http.createServer((q, r) => { r.writeHead(200, { 'Content-Type': 'application/json' }); r.end(JSON.stringify({ ok: true, app: 'musee-tool', phienBan: '1.0.0', pid: 1 })); });
+    await new Promise((ok) => ban1.listen(0, '127.0.0.1', ok));
+    const gapBan1 = await moThem({ MUSEE_DATA_DIR: path.join(nha, 'd3'), MUSEE_PORT: ban1.address().port });
+    ban1.closeAllConnections(); ban1.close();
+    assert(gapBan1.ma === 1 && /Hãy tắt bản cũ/.test(gapBan1.chu), 'gặp bản 1.0.0 thì dừng');
     // khác dữ liệu: chạy riêng ở cổng kế, không tắt app đang chạy
     let daTat = false;
     const khacKho = await moThem({ MUSEE_DATA_DIR: path.join(nha, 'd2') }, (chu) => {

@@ -30,7 +30,7 @@ App mở ở `http://127.0.0.1:47920`. Sau đó:
 
 Không cần cài gói nào khác. Mỗi video 10 giây trừ 2 lượt trong key. App chỉ gửi khi bạn bấm **Tạo** hoặc **Tạo lại**. Có nhiều key mà key đang dùng hết lượt hoặc bị từ chối thì app tự chuyển sang key kế và báo cho bạn.
 
-Tắt app: vào **Cài đặt**, bấm **Tắt app**. Cổng 47920 bị chương trình khác dùng thì đặt biến môi trường `MUSEE_PORT` sang số khác trước khi chạy.
+Tắt app: vào **Cài đặt**, bấm **Tắt app**. Cổng 47920 bị chương trình khác dùng thì app tự sang cổng kế, địa chỉ hiện trong cửa sổ chạy app.
 
 ![Mục Muse API: thêm API Key, xem hạn mức và tạo video AI Muse 2](docs/anh/muse-api.png)
 
@@ -55,7 +55,7 @@ Muốn cảnh rõ và ổn định: mỗi cảnh một hành động, hành đ�
 ## Dữ liệu của bạn
 
 - Key được mã hoá bằng Windows trên máy bạn, màn hình chỉ hiện 4 ký tự cuối.
-- Bản ZIP: key, lịch sử, ngách riêng nằm trong `%LOCALAPPDATA%\MUSEE TOOL`, video nằm trong `Videos\MUSEE TOOL`. Cập nhật thì giải nén bản mới rồi mở, dữ liệu còn nguyên. Chuyển từ chạy mã nguồn sang bản ZIP: tắt app, chép mọi thứ trong `data/` sang `%LOCALAPPDATA%\MUSEE TOOL`.
+- Bản ZIP: key, lịch sử, ngách riêng nằm trong `%LOCALAPPDATA%\MUSEE TOOL`, video nằm trong `Videos\MUSEE TOOL`. Cập nhật thì giải nén bản mới rồi mở, dữ liệu còn nguyên. Chuyển từ chạy mã nguồn sang bản ZIP: tắt app, chép mọi thứ trong `data/` sang `%LOCALAPPDATA%\MUSEE TOOL`. Giữ lại thư mục `library/`, vì lịch sử vẫn mở video cũ ở đó.
 - Chạy từ mã nguồn: dữ liệu nằm trong `data/`, video trong `library/`. Git bỏ qua cả hai.
 - App chỉ nghe trên máy bạn (`127.0.0.1`) và chỉ gửi key, lời nhắc, ảnh tham chiếu tới máy chủ API ghi trong **Cài đặt**. Video được tải từ địa chỉ mà máy chủ đó trả về; nếu địa chỉ ở nơi khác thì app không gửi key kèm theo.
 
@@ -86,7 +86,7 @@ Sample niches: **geography and grand nature**, **horror and mystery**, **crafts 
 
 The app opens at `http://127.0.0.1:47920`. Open **Muse API** and add your key. If you do not have one, press **Mua API Key** (Buy an API key); it opens an outside shop on Telegram. You can change the server address in **Cài đặt** (Settings). The app calls this server **KVAPI**. Each 10-second video costs 2 credits, and nothing is sent until you press **Tạo** (Create) or **Tạo lại** (Retry). If the current key runs out or is rejected, the app switches to your next key and tells you. The interface is in Vietnamese.
 
-**Stop it:** open **Cài đặt** and press **Tắt app**. If port 47920 is taken, set the `MUSEE_PORT` environment variable to another number first.
+**Stop it:** open **Cài đặt** and press **Tắt app**. If port 47920 is taken, the app moves to the next one and shows the address in its window.
 
 **The formula:** every niche has 6 beats: setting, subject, close detail, main action, climax, ending. You get them by answering five questions:
 
@@ -100,7 +100,7 @@ The app opens at `http://127.0.0.1:47920`. Open **Muse API** and add your key. I
 
 You can also edit a sample niche and save it as your own; the sample stays unchanged. Keep one action per scene, start mid-action, always describe the final frame, and do not ask for text or logos.
 
-**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. With the ZIP version, keys, history and your niches stay in `%LOCALAPPDATA%\MUSEE TOOL` and videos in `Videos\MUSEE TOOL`; to update, extract the new version and open it. Moving from source to the ZIP version: stop the app and copy everything in `data/` to `%LOCALAPPDATA%\MUSEE TOOL`. From source they stay in `data/` and `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
+**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. With the ZIP version, keys, history and your niches stay in `%LOCALAPPDATA%\MUSEE TOOL` and videos in `Videos\MUSEE TOOL`; to update, extract the new version and open it. Moving from source to the ZIP version: stop the app and copy everything in `data/` to `%LOCALAPPDATA%\MUSEE TOOL`. Keep the `library/` folder: your history still opens old videos from there. From source they stay in `data/` and `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
 
 **Build the ZIP:** `npm run goi` (bundles Node.js, uses committed files only). Change or hide the buy button in `lien-ket.json`.
 

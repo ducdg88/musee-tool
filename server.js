@@ -206,7 +206,7 @@ const server = http.createServer(async (req, res) => {
         });
         return res.end(du);
       }
-      if (duong === '/api/status') return guiJson(res, 200, { ok: true, app: 'musee-tool', phienBan: PHIEN_BAN, pid: process.pid, muaKey: MUA_KEY });
+      if (duong === '/api/status') return guiJson(res, 200, { ok: true, app: 'musee-tool', phienBan: PHIEN_BAN, pid: process.pid, coKhoa: true, muaKey: MUA_KEY });
       if (duong === '/api/presets') {
         let rieng = [], loiNgach = '';
         try { rieng = ngachRieng().niches.map((n) => ({ ...n, rieng: true })); } catch (e) { loiNgach = e.http ? e.message : `Không đọc được ngách riêng (${e.code || e.message})`; }
@@ -242,12 +242,16 @@ function tatApp(res) {
 
 // ---------- mỗi thư mục dữ liệu chỉ một app được dùng ----------
 // Hai app cùng ghi một sổ có thể gửi một việc hai lần. Khoá là một named pipe của Windows: tiến trình tắt kiểu gì thì khoá cũng tự nhả.
-const ONG = `\\\\.\\pipe\\musee-tool-${crypto.createHash('sha256').update(DATA.toLowerCase()).digest('hex').slice(0, 16)}`;
+fs.mkdirSync(DATA, { recursive: true });
+const KHO_THAT = fs.realpathSync.native(DATA).toLowerCase(); // đi qua junction hay ổ gắn chữ cái vẫn ra cùng một thư mục
+const ONG = `\\\\.\\pipe\\musee-tool-${crypto.createHash('sha256').update(KHO_THAT).digest('hex').slice(0, 16)}`;
 const khoa = net.createServer((s) => { s.on('error', () => {}); s.end(JSON.stringify({ cong: CONG, phienBan: PHIEN_BAN })); });
 const giuKhoa = () => new Promise((ok, hong) => {
-  const loiKhoa = (e) => (e.code === 'EADDRINUSE' || e.code === 'EACCES' ? ok(false) : hong(e));
+  const duoc = () => { khoa.off('error', loiKhoa); ok(true); };
+  const loiKhoa = (e) => { khoa.off('listening', duoc); if (e.code === 'EADDRINUSE' || e.code === 'EACCES') ok(false); else hong(e); };
   khoa.once('error', loiKhoa);
-  khoa.listen(ONG, () => { khoa.off('error', loiKhoa); ok(true); });
+  khoa.once('listening', duoc);
+  khoa.listen(ONG);
 });
 const hoiAppDangGiu = () => new Promise((ok) => {
   let chu = '';
@@ -320,7 +324,15 @@ const TU_MO = Boolean(process.env.MUSEE_MO_TRANG); // người dùng tự mở a
 const moTrang = (cong) => { if (process.env.MUSEE_MO_TRANG === '1') spawn('explorer.exe', [`http://127.0.0.1:${cong}`], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); };
 
 let lanThu = 0;
-server.on('error', (e) => {
+server.on('error', async (e) => {
+  if (e.code === 'EADDRINUSE' && TU_MO) {
+    // bản 1.0.0 chưa biết khoá dữ liệu: chạy song song có thể cùng ghi một sổ nên phải dừng
+    const s = await fetch(`http://127.0.0.1:${CONG}/api/status`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => null);
+    if (s && s.app === 'musee-tool' && !s.coKhoa) {
+      console.error(`Bản cũ ${s.phienBan} đang chạy ở http://127.0.0.1:${CONG}. Hãy tắt bản cũ: vào Cài đặt, bấm Tắt app, rồi mở lại tệp này.`);
+      return process.exit(1);
+    }
+  }
   // tự mở mà cổng bận (chương trình khác, hay app của người dùng Windows khác): sang cổng kế
   if (e.code === 'EADDRINUSE' && lanThu++ < (TU_MO ? 10 : 40)) {
     if (TU_MO) CONG += 1;
