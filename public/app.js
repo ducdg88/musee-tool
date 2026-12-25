@@ -445,6 +445,7 @@ function maVe() {
   const bao = du.thongBao ? `${maGio(du.thongBao.luc)}: ${du.thongBao.chu}` : '';
   $('maThongBao').textContent = bao;
   $('maThongBao').hidden = !bao;
+  $('maBatDau').hidden = du.keys.length > 0;
   const ds = du.keys.length ? du.keys.map(maTheKey).join('') : '<div class="ma-phu" style="margin-bottom:10px;">Chưa có key nào. Dán key ở ô bên dưới.</div>';
   if ($('maDsKey').maHtml !== ds) { $('maDsKey').innerHTML = ds; $('maDsKey').maHtml = ds; }
   maVeViec();
@@ -596,4 +597,11 @@ async function taiNgach(chon) {
 }
 $('pageSub').textContent = TAB['cong-thuc'][1];
 taiNgach().catch((e) => toast(e.message, 'err'));
-api('/api/status').then((s) => { $('brandVer').textContent = s.phienBan; }).catch(() => {});
+api('/api/status').then((s) => {
+  $('brandVer').textContent = s.phienBan;
+  const mua = s.muaKey || {};
+  document.querySelectorAll('.ma-mua').forEach((el) => { el.hidden = !mua.url; });
+  if (!mua.url) return;
+  document.querySelectorAll('.ma-mua-nut').forEach((a) => { a.href = mua.url; a.textContent = mua.nhan || 'Mua API Key'; a.title = mua.ghiChu || ''; });
+  document.querySelectorAll('.ma-mua-chu').forEach((el) => { el.textContent = mua.ghiChu || ''; });
+}).catch(() => {});

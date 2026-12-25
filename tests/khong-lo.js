@@ -22,7 +22,7 @@ try { tep = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd
 if (!tep.length) {
   tep = fs.readdirSync(GOC, { recursive: true, withFileTypes: true }).filter((d) => d.isFile())
     .map((d) => path.relative(GOC, path.join(d.parentPath || d.path, d.name)).replace(/\\/g, '/'))
-    .filter((f) => !/^(\.git|data|library|node_modules)\//.test(f));
+    .filter((f) => !/^(\.git|data|library|node_modules|dist|runtime)\//.test(f));
 }
 const loi = [];
 for (const f of tep) {

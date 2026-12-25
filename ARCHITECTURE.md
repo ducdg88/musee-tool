@@ -29,9 +29,12 @@ flowchart LR
 | `public/app.js`, `index.html`, `style.css` | Giao diện |
 | `cong-thuc/ngach-mau.json` | Ba ngách mẫu, mỗi ngách 6 cảnh |
 | `cong-thuc/khung.json` | Khung 6 nhịp, góc quay, chuyển động, ánh sáng, phong cách, thumbnail |
+| `lien-ket.json` | Liên kết của nút Mua API Key; để trống `url` thì ẩn nút |
+| `dong-goi.js`, `huong-dan.txt` | `npm run goi`: gói ZIP kèm Node.js chính thức (đối chiếu mã băm với nodejs.org) |
 | `tests/` | `npm test` chạy bốn bài cùng lúc với API giả |
 
 ## 5. Dữ liệu và luật phải giữ
+- Bản ZIP (có `runtime/node.exe`): `data/` là `%LOCALAPPDATA%\MUSEE TOOL`, `library/` là `Videos\MUSEE TOOL`. Mở bản mới thì bản cũ đang chạy tự tắt, trừ khi đang gửi hay tải video.
 - `data/muse-api-keys.json`: key mã hoá DPAPI theo người dùng Windows. Không trả key thô ra giao diện hay nhật ký.
 - `data/muse-api-viec.json`: lịch sử video, app không tự xoá. `data/muse-api-anh/`: ảnh tham chiếu đã gửi, để Tạo lại. `data/ngach-rieng.json`, `data/cai-dat.json`: người dùng tự tạo.
 - Tệp trong `data/` hỏng thì báo lỗi, không ghi đè và không lùi về máy chủ API mặc định.
@@ -46,4 +49,5 @@ flowchart LR
 ## 7. Nhật ký thay đổi
 | Ngày | Phiên bản | Đổi gì |
 |---|---|---|
+| 25/12/2026 | 1.1.0 | Nút Mua API Key, hướng dẫn 3 bước lần đầu, gói ZIP chạy không cần cài Node, dữ liệu nằm ngoài thư mục app |
 | 25/12/2026 | 1.0.0 | Bản đầu |

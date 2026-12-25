@@ -1,0 +1,34 @@
+MUSEE TOOL
+==========
+
+CÁCH DÙNG
+1. Bấm chuột phải tệp ZIP, chọn "Extract All" (Giải nén tất cả). Đừng mở app ngay trong tệp ZIP.
+2. Mở thư mục MUSEE-TOOL, bấm đúp "MO MUSEE TOOL.cmd". Không phải cài thêm gì.
+   Windows hỏi có chạy tệp tải từ mạng không: chỉ bấm chạy khi bạn nhận tệp từ người bạn tin.
+3. Trình duyệt tự mở app. Vào mục "Muse API", làm theo 3 bước: có key, dán key, tạo video.
+
+Cửa sổ đen đi kèm là app đang chạy: cứ thu nhỏ, đừng đóng. Muốn tắt thì vào Cài đặt, bấm "Tắt app".
+
+DỮ LIỆU CỦA BẠN
+Video: thư mục Videos\MUSEE TOOL (đổi được trong Cài đặt).
+Key, lịch sử, ngách riêng: %LOCALAPPDATA%\MUSEE TOOL. Key được Windows mã hoá, chỉ mở được trên máy này.
+
+CẬP NHẬT BẢN MỚI
+Giải nén bản mới ra thư mục khác rồi mở. App tự tắt bản cũ, dữ liệu còn nguyên. Sau đó xoá thư mục bản cũ được.
+
+----------------------------------------------------------------------
+
+HOW TO USE
+1. Right-click the ZIP file and choose "Extract All". Do not run the app from inside the ZIP.
+2. Open the MUSEE-TOOL folder and double-click "MO MUSEE TOOL.cmd". Nothing else to install.
+   If Windows asks about running a downloaded file, only allow it if you trust the person who sent it.
+3. Your browser opens the app. Go to "Muse API" and follow the 3 steps: get a key, paste it, create a video.
+
+The black window is the running app: minimize it, do not close it. To stop, open "Cài đặt" (Settings) and press "Tắt app".
+
+YOUR DATA
+Videos: the Videos\MUSEE TOOL folder (can be changed in Settings).
+Key, history, your niches: %LOCALAPPDATA%\MUSEE TOOL. Windows encrypts the key; it only opens on this computer.
+
+UPDATING
+Extract the new version to another folder and open it. It stops the old version and keeps your data. You can then delete the old folder.

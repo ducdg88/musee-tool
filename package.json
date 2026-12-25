@@ -1,6 +1,6 @@
 {
   "name": "musee-tool",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Công thức cảnh quay theo ngách và tạo video Muse 2 qua API Key của bạn. Scene formulas by niche, plus Muse 2 video creation with your own API key.",
   "main": "server.js",
@@ -8,6 +8,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/chay.js"
+    "test": "node tests/chay.js",
+    "goi": "node dong-goi.js"
   }
 }

@@ -3,6 +3,7 @@
 const http = require('http');
 const net = require('net');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const crypto = require('crypto');
 const { spawn, execFileSync } = require('child_process');
@@ -12,12 +13,15 @@ const CongThuc = require('./public/cong-thuc');
 const GOC = __dirname;
 const PHIEN_BAN = require('./package.json').version;
 const CONG = Number(process.env.MUSEE_PORT) || 47920;
-const DATA = path.resolve(process.env.MUSEE_DATA_DIR || path.join(GOC, 'data'));
+// Gói tải về (có runtime/): dữ liệu nằm ngoài thư mục app, thay bản mới hay xoá thư mục cũ đều không mất.
+const LA_GOI = fs.existsSync(path.join(GOC, 'runtime', 'node.exe')) && Boolean(process.env.LOCALAPPDATA);
+const DATA = path.resolve(process.env.MUSEE_DATA_DIR || (LA_GOI ? path.join(process.env.LOCALAPPDATA, 'MUSEE TOOL') : path.join(GOC, 'data')));
+const KHO_MAC_DINH = LA_GOI ? path.join(os.homedir(), 'Videos', 'MUSEE TOOL') : path.join(GOC, 'library');
 const TEP_CAI_DAT = path.join(DATA, 'cai-dat.json');
 const TEP_NGACH = path.join(DATA, 'ngach-rieng.json');
 const MAY_API = 'https://muse.careflow-demo.online';
 const TOI_DA_THAN = 2 * 1024 * 1024;
-const TEP_MA = ['server.js', 'muse_api.js', 'public/cong-thuc.js', 'cong-thuc/khung.json', 'cong-thuc/ngach-mau.json'];
+const TEP_MA = ['server.js', 'muse_api.js', 'public/cong-thuc.js', 'cong-thuc/khung.json', 'cong-thuc/ngach-mau.json', 'lien-ket.json'];
 const TRANG = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
@@ -42,7 +46,7 @@ function ghiJson(tep, du) {
 
 // ---------- cài đặt ----------
 const caiDat = () => ({ mayChu: MAY_API, thuMucVideo: '', ...docJson(TEP_CAI_DAT, {}) });
-const thuVien = () => path.resolve(process.env.MUSEE_LIB_DIR || caiDat().thuMucVideo || path.join(GOC, 'library'));
+const thuVien = () => path.resolve(process.env.MUSEE_LIB_DIR || caiDat().thuMucVideo || KHO_MAC_DINH);
 
 function luuCaiDat(b) {
   let cu, hong = false;
@@ -64,6 +68,10 @@ function luuCaiDat(b) {
   ghiJson(TEP_CAI_DAT, moi);
   return moi;
 }
+
+// ---------- liên kết ngoài: đổi ở lien-ket.json, để trống url thì app ẩn nút ----------
+const MUA_KEY = docJson(path.join(GOC, 'lien-ket.json'), {}).muaKey || {};
+if (!/^https:\/\//.test(MUA_KEY.url || '')) MUA_KEY.url = '';
 
 // ---------- ngách và công thức ----------
 const KHUNG = docJson(path.join(GOC, 'cong-thuc', 'khung.json'));
@@ -198,7 +206,7 @@ const server = http.createServer(async (req, res) => {
         });
         return res.end(du);
       }
-      if (duong === '/api/status') return guiJson(res, 200, { ok: true, app: 'musee-tool', phienBan: PHIEN_BAN, pid: process.pid });
+      if (duong === '/api/status') return guiJson(res, 200, { ok: true, app: 'musee-tool', phienBan: PHIEN_BAN, pid: process.pid, muaKey: MUA_KEY });
       if (duong === '/api/presets') {
         let rieng = [], loiNgach = '';
         try { rieng = ngachRieng().niches.map((n) => ({ ...n, rieng: true })); } catch (e) { loiNgach = e.http ? e.message : `Không đọc được ngách riêng (${e.code || e.message})`; }
@@ -293,6 +301,13 @@ server.on('error', async (e) => {
   // mở chay.cmd lần hai: app đã chạy sẵn thì chỉ mở trang
   if (e.code === 'EADDRINUSE' && !lanThu && process.env.MUSEE_MO_TRANG) {
     const s = await fetch(`http://127.0.0.1:${CONG}/api/status`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => null);
+    if (s && s.app === 'musee-tool' && s.phienBan !== PHIEN_BAN) {
+      // vừa mở bản khác: tắt bản đang chạy rồi thay chỗ; bản đó đang gửi hay tải video thì để yên
+      const r = await fetch(`http://127.0.0.1:${CONG}/api/tat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(5000) }).catch(() => null);
+      if (!r || !r.ok) { console.log(`Bản ${s.phienBan} đang gửi hoặc tải video. Đợi xong rồi mở lại tệp này.`); process.exitCode = 1; return null; }
+      lanThu = 1;
+      return setTimeout(() => server.listen(CONG, '127.0.0.1'), 300);
+    }
     if (s && s.app === 'musee-tool') { console.log('App đang chạy sẵn, đã mở trang.'); moTrang(); process.exitCode = 0; return null; }
   }
   if (e.code === 'EADDRINUSE' && lanThu++ < 40) return setTimeout(() => server.listen(CONG, '127.0.0.1'), 250);
@@ -301,7 +316,7 @@ server.on('error', async (e) => {
 });
 server.once('listening', () => {
   museApi.chay();
-  console.log(`MUSEE TOOL ${PHIEN_BAN} đang chạy: http://127.0.0.1:${CONG}`);
+  console.log(`MUSEE TOOL ${PHIEN_BAN} đang chạy: http://127.0.0.1:${CONG}\nCứ thu nhỏ cửa sổ này, đừng đóng. Muốn tắt: vào Cài đặt, bấm Tắt app.`);
   // chay.cmd bật cờ này; tiến trình mở lại khi bấm F5 thì không mở thêm trang
   moTrang();
 });

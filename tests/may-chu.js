@@ -19,7 +19,7 @@ async function cho(viec, ten, ms = 25000) {
 (async () => {
   const nha = fs.mkdtempSync(path.join(os.tmpdir(), 'musee-kiem-'));
   const app = path.join(nha, 'app');
-  for (const f of ['server.js', 'muse_api.js', 'package.json', 'public', 'cong-thuc']) fs.cpSync(path.join(GOC, f), path.join(app, f), { recursive: true });
+  for (const f of ['server.js', 'muse_api.js', 'package.json', 'public', 'cong-thuc', 'lien-ket.json']) fs.cpSync(path.join(GOC, f), path.join(app, f), { recursive: true });
   const post = [];
   const kv = http.createServer(async (q, r) => {
     let than = ''; for await (const c of q) than += c;
@@ -35,7 +35,7 @@ async function cho(viec, ten, ms = 25000) {
   const cong = await congTrong();
   const goc = `http://127.0.0.1:${cong}`;
   const p = spawn(process.execPath, [path.join(app, 'server.js')], { cwd: app, windowsHide: true, env: { ...process.env, MUSEE_PORT: cong, MUSEE_DATA_DIR: '', MUSEE_LIB_DIR: '', MUSEE_MO_TRANG: '' } });
-  let nhatKy = '';
+  let nhatKy = '', p2 = null;
   p.stdout.on('data', (d) => { nhatKy += d; }); p.stderr.on('data', (d) => { nhatKy += d; });
   const goi = async (d, than, dau = {}) => {
     const r = await fetch(goc + d, than === undefined ? { headers: dau } : { method: 'POST', headers: { 'Content-Type': 'application/json', ...dau }, body: JSON.stringify(than) });
@@ -116,13 +116,25 @@ async function cho(viec, ten, ms = 25000) {
       let chu = ''; q.stdout.on('data', (d) => { chu += d; }); q.on('close', (ma) => ok({ ma, chu }));
     });
     assert(hai.ma === 0 && /đang chạy sẵn/.test(hai.chu), 'mở lần hai');
-    // nút tắt
+    // liên kết mua key: https, mở ngoài app
+    const mua = (await goi('/api/status')).du.muaKey;
+    assert(/^https:\/\//.test(mua.url) && mua.nhan, 'liên kết mua key');
+    // mở bản khác khi bản này đang chạy: bản này tự tắt, bản mới thay chỗ, dữ liệu còn nguyên
+    const app2 = path.join(nha, 'app2');
+    for (const f of ['server.js', 'muse_api.js', 'public', 'cong-thuc', 'lien-ket.json']) fs.cpSync(path.join(GOC, f), path.join(app2, f), { recursive: true });
+    fs.writeFileSync(path.join(app2, 'package.json'), JSON.stringify({ version: '99.0.0' }));
     const thoat = new Promise((ok) => p.once('exit', ok));
+    p2 = spawn(process.execPath, [path.join(app2, 'server.js')], { cwd: app2, windowsHide: true, stdio: 'ignore', env: { ...process.env, MUSEE_PORT: cong, MUSEE_DATA_DIR: path.join(app, 'data'), MUSEE_LIB_DIR: '', MUSEE_MO_TRANG: 'thu' } });
+    assert.strictEqual(await thoat, 0, 'bản cũ tự tắt');
+    await cho(async () => (await goi('/api/status')).du.phienBan === '99.0.0', 'bản mới thay chỗ');
+    assert.strictEqual((await goi('/api/muse-api/trang-thai')).du.dem.hoanTat, 1, 'lịch sử còn nguyên');
+    // nút tắt
+    const thoat2 = new Promise((ok) => p2.once('exit', ok));
     assert.strictEqual((await goi('/api/tat', {})).ma, 200);
-    assert.strictEqual(await thoat, 0, 'tắt app');
-    console.log('chặn trang lạ, ngách riêng, tạo video, giấu key, đổi thư mục, tệp hỏng, F5 khi mã không đổi hoặc mã lỗi, mở lần hai, tắt app đều đúng');
+    assert.strictEqual(await thoat2, 0, 'tắt app');
+    console.log('chặn trang lạ, ngách riêng, tạo video, giấu key, đổi thư mục, tệp hỏng, F5 khi mã không đổi hoặc mã lỗi, mở lần hai, thay bản mới, tắt app đều đúng');
   } finally {
-    p.kill();
+    p.kill(); if (p2) p2.kill();
     kv.closeAllConnections(); kv.close();
     await nghi(500);
     fs.rmSync(nha, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });

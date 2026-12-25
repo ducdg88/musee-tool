@@ -1,6 +1,8 @@
 # Dữ liệu riêng của từng máy: key, lịch sử, ngách riêng, video. Không bao giờ đưa lên git.
 /data*/
 /library*/
+/dist/
+/runtime/
 /profiles/
 /backups/
 node_modules/

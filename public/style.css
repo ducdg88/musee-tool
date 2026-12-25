@@ -158,3 +158,7 @@ b.ok { color: #34d399; }
 #pageSub { margin-bottom: 12px; }
 .mini-list { max-height: none; }
 .chip.active { border-color: var(--amber); color: var(--text); }
+.ma-buoc { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); }
+a.btn { text-decoration: none; }
+.ma-mua.ma-gui { flex-wrap: nowrap; }
+.ma-mua.ma-gui .btn { flex: none; }

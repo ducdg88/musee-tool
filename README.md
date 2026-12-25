@@ -17,9 +17,14 @@ Ba ngách mẫu có sẵn: **Địa lý, thiên nhiên hùng vĩ**, **Kinh dị,
 
 ## Cài và chạy
 
-1. Cài [Node.js](https://nodejs.org) 20 trở lên.
-2. Tải mã về, bấm đúp `chay.cmd`. App mở ở `http://127.0.0.1:47920`.
-3. Vào **Muse API**, dán key của bạn, bấm **Thêm key**. Key do nơi cung cấp máy chủ API cấp cho bạn; địa chỉ máy chủ đổi được trong **Cài đặt**. Trong app, máy chủ này được gọi là **KVAPI**.
+**Cách dễ nhất, không phải cài gì:** nhận tệp `MUSEE-TOOL-<phiên bản>-windows.zip` (Windows 10, 11 bản 64 bit), giải nén cả tệp, bấm đúp `MO MUSEE TOOL.cmd`.
+
+**Chạy từ mã nguồn:** cài [Node.js](https://nodejs.org) 20 trở lên, tải mã về, bấm đúp `chay.cmd`.
+
+App mở ở `http://127.0.0.1:47920`. Sau đó:
+
+1. Chưa có API Key thì vào **Muse API**, bấm **Mua API Key**. Đây là cửa hàng bên ngoài, mở trên Telegram.
+2. Vào **Muse API**, dán key của bạn, bấm **Thêm key**. Địa chỉ máy chủ đổi được trong **Cài đặt**. Trong app, máy chủ này được gọi là **KVAPI**.
 
 Không cần cài gói nào khác. Mỗi video 10 giây trừ 2 lượt trong key. App chỉ gửi khi bạn bấm **Tạo** hoặc **Tạo lại**. Có nhiều key mà key đang dùng hết lượt hoặc bị từ chối thì app tự chuyển sang key kế và báo cho bạn.
 
@@ -44,8 +49,11 @@ Muốn cảnh rõ và ổn định: mỗi cảnh một hành động, hành đ�
 ## Dữ liệu của bạn
 
 - Key được mã hoá bằng Windows trên máy bạn, màn hình chỉ hiện 4 ký tự cuối.
-- Key, lịch sử và ngách riêng nằm trong `data/`, video nằm trong `library/`. Git bỏ qua cả hai thư mục.
+- Bản ZIP: key, lịch sử, ngách riêng nằm trong `%LOCALAPPDATA%\MUSEE TOOL`, video nằm trong `Videos\MUSEE TOOL`. Cập nhật thì giải nén bản mới rồi mở, dữ liệu còn nguyên.
+- Chạy từ mã nguồn: dữ liệu nằm trong `data/`, video trong `library/`. Git bỏ qua cả hai.
 - App chỉ nghe trên máy bạn (`127.0.0.1`) và chỉ gửi key, lời nhắc, ảnh tham chiếu tới máy chủ API ghi trong **Cài đặt**. Video được tải từ địa chỉ mà máy chủ đó trả về; nếu địa chỉ ở nơi khác thì app không gửi key kèm theo.
+
+Tạo gói ZIP để gửi người khác: `npm run goi` (kèm sẵn Node.js, chỉ lấy tệp đã commit). Đổi hoặc ẩn nút mua key: sửa `lien-ket.json`.
 
 Kiểm mã: `npm test` (dùng API giả, không tốn lượt). Cấu trúc mã: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -64,7 +72,11 @@ A local Windows app that does two things: writes shot prompts from a formula, an
 
 Sample niches: **geography and grand nature**, **horror and mystery**, **crafts and aesthetics**.
 
-**Run it:** install [Node.js](https://nodejs.org) 20 or later, download the code, double-click `chay.cmd` (the app opens at `http://127.0.0.1:47920`), then open **Muse API** and add your key. The key comes from whoever runs the API server; you can change the server address in **Cài đặt** (Settings). The app calls this server **KVAPI**. There are no other packages to install. Each 10-second video costs 2 credits, and nothing is sent until you press **Tạo** (Create) or **Tạo lại** (Retry). If the current key runs out or is rejected, the app switches to your next key and tells you. The interface is in Vietnamese.
+**Easiest way, nothing to install:** get `MUSEE-TOOL-<version>-windows.zip` (64-bit Windows 10 or 11), extract the whole file, double-click `MO MUSEE TOOL.cmd`.
+
+**From source:** install [Node.js](https://nodejs.org) 20 or later, download the code, double-click `chay.cmd`.
+
+The app opens at `http://127.0.0.1:47920`. Open **Muse API** and add your key. If you do not have one, press **Mua API Key** (Buy an API key); it opens an outside shop on Telegram. You can change the server address in **Cài đặt** (Settings). The app calls this server **KVAPI**. Each 10-second video costs 2 credits, and nothing is sent until you press **Tạo** (Create) or **Tạo lại** (Retry). If the current key runs out or is rejected, the app switches to your next key and tells you. The interface is in Vietnamese.
 
 **Stop it:** open **Cài đặt** and press **Tắt app**. If port 47920 is taken, set the `MUSEE_PORT` environment variable to another number first.
 
@@ -80,6 +92,8 @@ Sample niches: **geography and grand nature**, **horror and mystery**, **crafts 
 
 You can also edit a sample niche and save it as your own; the sample stays unchanged. Keep one action per scene, start mid-action, always describe the final frame, and do not ask for text or logos.
 
-**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. Keys, history and your niches stay in `data/`, videos in `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
+**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. With the ZIP version, keys, history and your niches stay in `%LOCALAPPDATA%\MUSEE TOOL` and videos in `Videos\MUSEE TOOL`; to update, extract the new version and open it. From source they stay in `data/` and `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
+
+**Build the ZIP:** `npm run goi` (bundles Node.js, uses committed files only). Change or hide the buy button in `lien-ket.json`.
 
 **Tests:** `npm test` uses a fake API and costs no credits. Code structure: [ARCHITECTURE.md](ARCHITECTURE.md) (in Vietnamese).
