@@ -31,6 +31,7 @@ flowchart LR
 | `cong-thuc/khung.json` | Khung 6 nhịp, góc quay, chuyển động, ánh sáng, phong cách, thumbnail |
 | `lien-ket.json` | Liên kết của nút Mua API Key; để trống `url` thì ẩn nút |
 | `dong-goi.js`, `huong-dan.txt` | `npm run goi`: gói ZIP kèm Node.js chính thức (đối chiếu mã băm với nodejs.org) |
+| `docs/anh/` | Ảnh trong README; `anh-chia-se.png` 1280x640 là ảnh xem trước khi chia sẻ link kho |
 | `tests/` | `npm test` chạy bốn bài cùng lúc với API giả |
 
 ## 5. Dữ liệu và luật phải giữ

@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const GOC = __dirname;
 const { version } = require('./package.json');
-const BO = /^(tests\/|dong-goi\.js$|\.git|ARCHITECTURE\.md$)/;
+const BO = /^(tests\/|docs\/|dong-goi\.js$|\.git|ARCHITECTURE\.md$|README\.md$)/; // người nhận gói đã có huong-dan.txt
 const git = (...a) => execFileSync('git', a, { cwd: GOC, windowsHide: true, maxBuffer: 64 * 1024 * 1024 });
 const bam = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const crlf = (s) => s.replace(/\r?\n/g, '\r\n');

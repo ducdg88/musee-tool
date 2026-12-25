@@ -1,8 +1,10 @@
-# MUSEE TOOL
+# MUSEE TOOL: tạo video AI Muse 2 và prompt cảnh quay theo ngách
 
 **Tiếng Việt** | [English](#english)
 
-App chạy trên máy Windows của bạn, giúp hai việc: viết lời nhắc cảnh quay theo công thức, và tạo video Muse 2 dài 10 giây bằng API Key của chính bạn.
+App Windows giúp hai việc: viết lời nhắc (prompt) cảnh quay theo công thức cho bất kỳ ngách nào, và tạo video AI Muse 2 dài 10 giây bằng API Key của chính bạn. Hợp với người làm YouTube, TikTok, Shorts và kênh không lộ mặt.
+
+![MUSEE TOOL: chọn ngách mẫu, cảnh gợi ý và lấy prompt cảnh quay](docs/anh/cong-thuc.png)
 
 ## Có gì trong app
 
@@ -30,6 +32,8 @@ Không cần cài gói nào khác. Mỗi video 10 giây trừ 2 lượt trong ke
 
 Tắt app: vào **Cài đặt**, bấm **Tắt app**. Cổng 47920 bị chương trình khác dùng thì đặt biến môi trường `MUSEE_PORT` sang số khác trước khi chạy.
 
+![Mục Muse API: thêm API Key, xem hạn mức và tạo video AI Muse 2](docs/anh/muse-api.png)
+
 ## Công thức xây một ngách
 
 Mỗi ngách là 6 nhịp: **mở bối cảnh, giới thiệu chủ thể, chi tiết cận, hành động chính, cao trào, kết**. Để có 6 cảnh, trả lời 5 câu (nên viết bằng tiếng Anh):
@@ -41,6 +45,8 @@ Mỗi ngách là 6 nhịp: **mở bối cảnh, giới thiệu chủ thể, chi 
 | Chủ thể làm gì? | pours hot water over fresh coffee grounds |
 | Chi tiết nào đáng nhìn cận? | dark coffee drops falling into a glass jug |
 | Khoảnh khắc mạnh nhất? | thick steam bursts upward as the last pour lands |
+
+![Trả lời 5 câu để sinh 6 cảnh cho ngách của bạn](docs/anh/xay-ngach.png)
 
 Ngách mẫu cũng chỉnh được: sửa từng cảnh rồi bấm **Lưu thành ngách của bạn**, bản mẫu vẫn giữ nguyên.
 
@@ -57,11 +63,13 @@ Tạo gói ZIP để gửi người khác: `npm run goi` (kèm sẵn Node.js, ch
 
 Kiểm mã: `npm test` (dùng API giả, không tốn lượt). Cấu trúc mã: [ARCHITECTURE.md](ARCHITECTURE.md).
 
+Made by [DUCPT](https://ducpt.com/?utm_source=github&utm_medium=readme&utm_campaign=musee-tool): AI agent, tự động hoá và sản phẩm số cho doanh nghiệp một người.
+
 ---
 
 ## English
 
-A local Windows app that does two things: writes shot prompts from a formula, and creates 10-second Muse 2 videos with your own API key.
+**MUSEE TOOL: Muse 2 AI video creation and shot prompts by niche.** A Windows app that does two things: writes shot prompts from a formula for any niche, and creates 10-second Muse 2 AI videos with your own API key. Made for YouTube, TikTok, Shorts and faceless channels.
 
 | Section | What it does |
 |---|---|
@@ -97,3 +105,5 @@ You can also edit a sample niche and save it as your own; the sample stays uncha
 **Build the ZIP:** `npm run goi` (bundles Node.js, uses committed files only). Change or hide the buy button in `lien-ket.json`.
 
 **Tests:** `npm test` uses a fake API and costs no credits. Code structure: [ARCHITECTURE.md](ARCHITECTURE.md) (in Vietnamese).
+
+Made by [DUCPT](https://ducpt.com/?utm_source=github&utm_medium=readme&utm_campaign=musee-tool): AI agents, automation and digital products for one-person businesses.
