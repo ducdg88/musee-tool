@@ -1,0 +1,228 @@
+{
+  "cameraAngles": [
+    {
+      "id": "wide-establishing",
+      "name": "Toàn cảnh thiết lập (Wide Establishing)",
+      "prompt": "wide-angle establishing shot showing full monumental scale and surrounding environment"
+    },
+    {
+      "id": "low-angle-hero",
+      "name": "Góc thấp tôn dáng (Low-Angle Hero)",
+      "prompt": "dramatic low-angle hero shot looking slightly upward to emphasize massive power and scale"
+    },
+    {
+      "id": "eye-level-doc",
+      "name": "Ngang tầm mắt tài liệu (Eye-Level)",
+      "prompt": "authentic eye-level documentary perspective with natural depth of field"
+    },
+    {
+      "id": "telephoto-600",
+      "name": "Tele 600mm xoá phông (Telephoto)",
+      "prompt": "600mm telephoto lens compression, crisp subject against softly blurred natural background"
+    },
+    {
+      "id": "macro-detail",
+      "name": "Cận cảnh chi tiết (Extreme Macro)",
+      "prompt": "extreme macro close-up capturing crisp micro textures, grain, dust and fine surface details"
+    },
+    {
+      "id": "drone-topdown",
+      "name": "Flycam từ trên xuống (Drone Top-Down)",
+      "prompt": "high-altitude aerial top-down perspective revealing dramatic layout and movement lines"
+    },
+    {
+      "id": "ots-action",
+      "name": "Qua vai hành động (Over-The-Shoulder)",
+      "prompt": "over-the-shoulder perspective putting the viewer directly inside the action"
+    },
+    {
+      "id": "dutch-tension",
+      "name": "Góc nghiêng kịch tính (Subtle Dutch Tilt)",
+      "prompt": "subtle tilted frame building raw visual tension and urgency"
+    }
+  ],
+  "cameraMovements": [
+    {
+      "id": "handheld-doc",
+      "name": "Cầm tay tài liệu (Natural Handheld)",
+      "prompt": "subtle authentic handheld documentary micro-shake"
+    },
+    {
+      "id": "slow-push",
+      "name": "Đẩy máy chậm (Slow Push-In)",
+      "prompt": "smooth slow cinematic push-in toward the main subject"
+    },
+    {
+      "id": "tracking-side",
+      "name": "Bám theo chủ thể (Lateral Tracking)",
+      "prompt": "fluid lateral tracking shot keeping pace with the moving subject"
+    },
+    {
+      "id": "static-tripod",
+      "name": "Cố định chân máy (Static Tripod)",
+      "prompt": "rock-steady static tripod shot letting raw action unfold inside the frame"
+    },
+    {
+      "id": "orbit-reveal",
+      "name": "Xoay vòng lộ diện (Slow Arc / Orbit)",
+      "prompt": "gentle circular arc movement revealing three-dimensional form and depth"
+    },
+    {
+      "id": "whip-pan",
+      "name": "Quay ngang bắt khoảnh khắc (Dynamic Pan)",
+      "prompt": "responsive documentary pan following sudden explosive motion"
+    }
+  ],
+  "lightingStyles": [
+    {
+      "id": "golden-hour",
+      "name": "Giờ vàng bình minh/hoàng hôn (Golden Hour)",
+      "prompt": "warm low-angle golden hour sunlight casting long dramatic shadows and rim light"
+    },
+    {
+      "id": "bright-daylight",
+      "name": "Ánh sáng ban ngày sắc nét (Crisp Daylight)",
+      "prompt": "clean natural bright daylight with true-to-life colors and high dynamic range"
+    },
+    {
+      "id": "overcast-soft",
+      "name": "Trời nhiều mây dịu (Soft Overcast)",
+      "prompt": "diffused overcast daylight with rich saturated tones and zero harsh glare"
+    },
+    {
+      "id": "workshop-warm",
+      "name": "Ánh nắng xưởng ấm áp (Sunlit Workshop)",
+      "prompt": "warm directional sunlight streaming through workshop windows illuminating floating dust"
+    },
+    {
+      "id": "moody-dusk",
+      "name": "Chiều tà kịch tính (Moody Dusk)",
+      "prompt": "deep atmospheric twilight with cool blue shadows and dramatic contrast"
+    }
+  ],
+  "thumbnailFormulas": [
+    {
+      "variant": "A",
+      "label": "Phiên bản A: Người xem mới (Tò mò & Quy mô)",
+      "goal": "Dùng quy mô tương phản cực lớn hoặc khoảnh khắc khó tin khiến người lạ phải bấm xem ngay",
+      "composition": "Rule of thirds, ultra-clear main subject on right, dramatic scale reference on left, clean uncluttered background, high micro-contrast",
+      "colorTone": "vibrant natural contrast, warm golden highlights against deep teal/blue shadows"
+    },
+    {
+      "variant": "B",
+      "label": "Phiên bản B: Người mê ngách (Hành động & Chi tiết thật)",
+      "goal": "Chốt đúng đỉnh điểm của hành động, khoảnh khắc quyết định, với độ nét cực cao",
+      "composition": "Dynamic diagonal action line, slight low-angle hero framing, crisp flying particles (dust, water, sparks) frozen in mid-air",
+      "colorTone": "punchy photorealistic documentary grading, crisp sharpness"
+    },
+    {
+      "variant": "C",
+      "label": "Phiên bản C: Fan kênh / Series (Kịch tính & Cận cảnh)",
+      "goal": "Cận cảnh biểu cảm hoặc kết cấu độc bản, tạo cảm giác hồi hộp và đẳng cấp chuyên nghiệp",
+      "composition": "Tight dramatic close-up / confrontation framing, intense eye contact or extreme texture focus, strong rim lighting separating subject from background",
+      "colorTone": "cinematic high-drama contrast, rich shadows, glowing focal point"
+    }
+  ],
+  "phongCach": [
+    {
+      "id": "tai-lieu-4k",
+      "name": "Tài liệu điện ảnh",
+      "styleRule": "Cinematic 4K documentary, crisp atmospheric depth, natural lighting, authentic textures, realistic physics, no text, no logo, no watermark, no UI overlay."
+    },
+    {
+      "id": "bi-an-dien-anh",
+      "name": "Bí ẩn, hồi hộp",
+      "styleRule": "Cinematic atmospheric thriller documentary, moody naturalistic lighting, realistic shadows, 35mm film texture, high tension, no gore, no blood, no text, no logo, no watermark."
+    },
+    {
+      "id": "san-pham-cao-cap",
+      "name": "Sản phẩm cao cấp, thẩm mỹ",
+      "styleRule": "High-end commercial documentary, crisp macro detail, shallow depth of field, rich authentic textures, warm studio lighting, clean frame, no text, no watermark, no brand logo."
+    },
+    {
+      "id": "doi-thuong",
+      "name": "Đời thường, gần gũi",
+      "styleRule": "Photorealistic lifestyle documentary, natural daylight, honest colours, relaxed handheld realism, believable people and places, no text, no logo, no watermark."
+    }
+  ],
+  "nhip": [
+    {
+      "ten": "Nhịp 1: Mở bối cảnh",
+      "vaiTro": "Cho người xem biết đang ở đâu",
+      "start": "{boiCanh}, seen wide before anything happens",
+      "action": "The camera reveals {boiCanh} with {chuThe} small in the frame",
+      "contact": "light and air moving gently through the scene",
+      "direction": "slow smooth forward push into the space",
+      "environment": "subtle natural motion in the background",
+      "ending": "{chuThe} clearly placed inside the setting",
+      "angle": "wide-establishing",
+      "move": "slow-push",
+      "light": "golden-hour"
+    },
+    {
+      "ten": "Nhịp 2: Giới thiệu chủ thể",
+      "vaiTro": "Cho thấy nhân vật hay vật chính",
+      "start": "{chuThe} at eye level in {boiCanh}",
+      "action": "{chuThe} comes into clear focus and makes a first small movement",
+      "contact": "clear focal contact between {chuThe} and the surroundings",
+      "direction": "moving gently from left to right",
+      "environment": "the background softly reacting",
+      "ending": "{chuThe} held in a stable medium frame",
+      "angle": "eye-level-doc",
+      "move": "tracking-side",
+      "light": "bright-daylight"
+    },
+    {
+      "ten": "Nhịp 3: Chi tiết cận",
+      "vaiTro": "Một chi tiết khiến người xem muốn nhìn kỹ",
+      "start": "Extreme close view of {chiTiet}",
+      "action": "{chiTiet} revealed in crisp detail",
+      "contact": "light catching the fine texture",
+      "direction": "very slow drift across the detail",
+      "environment": "tiny particles moving in the light",
+      "ending": "the detail resting sharp in the centre",
+      "angle": "macro-detail",
+      "move": "slow-push",
+      "light": "overcast-soft"
+    },
+    {
+      "ten": "Nhịp 4: Hành động chính",
+      "vaiTro": "Một hành động rõ ràng, đang diễn ra ngay từ khung đầu",
+      "start": "{chuThe} already in motion in {boiCanh}",
+      "action": "{chuThe} {hanhDong}",
+      "contact": "the decisive point of contact clearly visible",
+      "direction": "moving left to right across the frame",
+      "environment": "the surroundings reacting to the movement",
+      "ending": "the action completed in a clean pose",
+      "angle": "low-angle-hero",
+      "move": "tracking-side",
+      "light": "bright-daylight"
+    },
+    {
+      "ten": "Nhịp 5: Cao trào",
+      "vaiTro": "Khoảnh khắc mạnh nhất của lô cảnh",
+      "start": "Tension building around {chuThe} in {boiCanh}",
+      "action": "{caoTrao}",
+      "contact": "peak moment frozen in clear detail",
+      "direction": "strong diagonal movement toward the camera",
+      "environment": "the whole scene responding at once",
+      "ending": "the result of the moment fully visible",
+      "angle": "dutch-tension",
+      "move": "orbit-reveal",
+      "light": "moody-dusk"
+    },
+    {
+      "ten": "Nhịp 6: Kết",
+      "vaiTro": "Lắng lại, để người xem nhớ hình cuối",
+      "start": "{boiCanh} after the main moment, calm again",
+      "action": "{chuThe} settles while the light slowly changes",
+      "contact": "one last small movement in the frame",
+      "direction": "slow pull back away from {chuThe}",
+      "environment": "the background returning to stillness",
+      "ending": "a quiet, balanced wide frame held for two seconds",
+      "angle": "wide-establishing",
+      "move": "static-tripod",
+      "light": "golden-hour"
+    }
+  ]
+}

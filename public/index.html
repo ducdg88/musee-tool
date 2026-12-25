@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUSEE TOOL</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body translate="no" class="notranslate" spellcheck="false">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/logo.svg" alt="MUSEE" class="brand-svg" />
+        <div class="brand-title">MUSEE</div>
+        <span class="brand-ver" id="brandVer"></span>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="cong-thuc"><span>Công thức & Góc quay</span></button>
+        <button class="nav-btn" data-tab="ngach"><span>Xây ngách của bạn</span></button>
+        <button class="nav-btn" data-tab="muse-api"><span>Muse API</span></button>
+        <button class="nav-btn" data-tab="thumb"><span>Thumbnail A/B/C</span></button>
+        <button class="nav-btn" data-tab="cai-dat"><span>Cài đặt</span></button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div class="topbar-left"><h1 id="pageTitle">Công thức & Góc quay</h1></div></header>
+      <div class="page-sub" id="pageSub"></div>
+      <div class="toast-wrap" id="toastWrap"></div>
+
+      <section class="tab-panel active" id="tab-cong-thuc">
+        <div class="grid-2 ma-hai-cot">
+          <div class="panel">
+            <h3>1. Chọn ngách và cảnh</h3>
+            <div class="form-row"><label for="vsNiche">Ngách</label><select id="vsNiche" class="select full-w"></select></div>
+            <div class="form-row"><label>Cảnh gợi ý (bấm để điền)</label><div class="chips-wrap" id="vsSceneChips"></div></div>
+            <div class="grid-2">
+              <div class="form-row"><label for="vsAngle">Góc quay</label><select id="vsAngle" class="select full-w"></select></div>
+              <div class="form-row"><label for="vsMove">Chuyển động máy</label><select id="vsMove" class="select full-w"></select></div>
+              <div class="form-row"><label for="vsLight">Ánh sáng</label><select id="vsLight" class="select full-w"></select></div>
+              <div class="form-row"><label for="vsFormat">Tỉ lệ khung hình</label><select id="vsFormat" class="select full-w"><option value="16:9">16:9 (ngang)</option><option value="9:16">9:16 (dọc)</option></select></div>
+            </div>
+            <div class="form-row"><label for="vsStart">Khung mở đầu</label><textarea id="vsStart" class="textarea" rows="2" placeholder="Bối cảnh và chủ thể lúc bắt đầu"></textarea></div>
+            <div class="form-row"><label for="vsAction">Hành động chính (mỗi cảnh một hành động)</label><textarea id="vsAction" class="textarea" rows="2" placeholder="Chủ thể làm gì"></textarea></div>
+            <div class="grid-2">
+              <div class="form-row"><label for="vsContact">Điểm tiếp xúc</label><input id="vsContact" class="input full-w" placeholder="VD: water beads on the stone edge" /></div>
+              <div class="form-row"><label for="vsDirection">Hướng di chuyển</label><input id="vsDirection" class="input full-w" placeholder="VD: moving left to right across frame" /></div>
+              <div class="form-row"><label for="vsEnv">Môi trường phản ứng</label><input id="vsEnv" class="input full-w" placeholder="VD: mist drifting through the light" /></div>
+              <div class="form-row"><label for="vsEnd">Khung kết</label><input id="vsEnd" class="input full-w" placeholder="VD: calm wide frame held" /></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>2. Lời nhắc</h3>
+            <div class="form-row"><label for="vsPromptOut">Lời nhắc của cảnh này</label><textarea id="vsPromptOut" class="textarea code" rows="10" readonly></textarea></div>
+            <div class="toolbar wrap">
+              <button type="button" class="btn btn-primary" id="btnCopyPrompt">Copy lời nhắc</button>
+              <button type="button" class="btn" id="btnGuiMotCanh">Đưa cảnh này sang Muse API</button>
+              <button type="button" class="btn" id="btnGuiCaNgach">Đưa cả ngách sang Muse API</button>
+            </div>
+            <div class="toolbar wrap"><button type="button" class="btn btn-success" id="btnLuuCanh" disabled>Lưu chỉnh sửa</button> <button type="button" class="btn btn-ghost" id="btnBoSua" hidden>Bỏ chỉnh sửa</button></div>
+            <div class="ma-phu">Đưa sang Muse API chỉ điền sẵn lời nhắc. Chưa tốn lượt cho tới khi bạn bấm Tạo ở mục đó.</div>
+            <hr class="divider" />
+            <h3>Công thức 6 nhịp</h3>
+            <div id="dsNhip" class="mini-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-ngach">
+        <div class="grid-2 ma-hai-cot">
+          <div class="panel">
+            <h3>Trả lời 5 câu, app sinh 6 cảnh</h3>
+            <div class="ma-phu" style="margin-bottom:10px;">Nên viết 5 câu trả lời bằng tiếng Anh để AI tạo video hiểu đúng.</div>
+            <div class="grid-2">
+              <div class="form-row"><label for="ngTen">Tên ngách</label><input id="ngTen" class="input full-w" maxlength="400" placeholder="VD: Pha cà phê thủ công" /></div>
+              <div class="form-row"><label for="ngPhongCach">Phong cách hình</label><select id="ngPhongCach" class="select full-w"></select></div>
+            </div>
+              <div class="form-row"><label for="ngChuThe">1. Chủ thể là ai, là gì?</label><input id="ngChuThe" class="input full-w" maxlength="400" placeholder="VD: a young barista" /></div>
+              <div class="form-row"><label for="ngBoiCanh">2. Ở đâu, lúc nào?</label><input id="ngBoiCanh" class="input full-w" maxlength="400" placeholder="VD: a small wooden coffee shop at dawn" /></div>
+              <div class="form-row"><label for="ngHanhDong">3. Chủ thể làm gì? (bắt đầu bằng động từ)</label><input id="ngHanhDong" class="input full-w" maxlength="400" placeholder="VD: pours hot water over fresh coffee grounds" /></div>
+              <div class="form-row"><label for="ngChiTiet">4. Chi tiết nào đáng nhìn cận?</label><input id="ngChiTiet" class="input full-w" maxlength="400" placeholder="VD: dark coffee drops falling into a glass jug" /></div>
+              <div class="form-row"><label for="ngCaoTrao">5. Khoảnh khắc mạnh nhất là gì? (một câu)</label><input id="ngCaoTrao" class="input full-w" maxlength="400" placeholder="VD: thick steam bursts upward as the last pour lands" /></div>
+            <div class="toolbar wrap">
+              <button type="button" class="btn btn-primary" id="btnSinhNgach">Sinh 6 cảnh</button>
+              <button type="button" class="btn btn-success" id="btnLuuNgach" disabled>Lưu ngách</button>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Xem trước</h3>
+            <div id="ngXemTruoc" class="mini-list"><div class="ma-phu">Điền 5 câu rồi bấm Sinh 6 cảnh.</div></div>
+          </div>
+        </div>
+        <div class="panel" style="margin-top:14px;">
+          <h3>Ngách của bạn</h3>
+          <div id="dsNgachRieng"></div>
+          <div class="toolbar wrap" style="margin-top:10px;margin-bottom:0;">
+            <button type="button" class="btn btn-sm" id="btnXuatNgach">Xuất ra tệp</button>
+            <button type="button" class="btn btn-sm" id="btnNhapNgach">Nhập từ tệp</button>
+            <input type="file" id="tepNgach" accept="application/json,.json" hidden />
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-muse-api">
+        <div class="ma-loi-to" id="maCanNap" hidden></div>
+        <div id="maNoiDung">
+          <div class="kpi-grid">
+            <button type="button" class="kpi-card ma-loc active" data-loc="tat_ca"><div class="kpi-label">Tất cả</div><div class="kpi-value" id="maDemTatCa">0</div></button>
+            <button type="button" class="kpi-card ma-loc" data-loc="dang_chay"><div class="kpi-label">Đang chạy</div><div class="kpi-value" id="maDemDangChay">0</div></button>
+            <button type="button" class="kpi-card ma-loc" data-loc="hoan_tat"><div class="kpi-label">Hoàn tất</div><div class="kpi-value" id="maDemHoanTat">0</div></button>
+            <button type="button" class="kpi-card ma-loc" data-loc="loi"><div class="kpi-label">Lỗi</div><div class="kpi-value" id="maDemLoi">0</div></button>
+          </div>
+          <div class="ma-thong-bao" id="maThongBao" hidden></div>
+          <div class="grid-2 ma-hai-cot">
+            <div class="panel">
+              <h3>Tạo video Muse 2, 10 giây</h3>
+              <div class="form-row">
+                <label for="maLoiNhac">Lời nhắc (mỗi dòng là một video)</label>
+                <textarea id="maLoiNhac" class="textarea" rows="6" placeholder="Golden sunrise over a misty mountain valley, slow forward push"></textarea>
+              </div>
+              <div class="grid-2">
+                <div class="form-row">
+                  <label for="maTiLe">Tỉ lệ khung hình</label>
+                  <select id="maTiLe" class="select full-w"><option value="16:9">16:9 (ngang)</option><option value="9:16">9:16 (dọc)</option></select>
+                </div>
+                <div class="form-row">
+                  <label for="maAnh">Ảnh tham chiếu (tuỳ chọn, tối đa 5)</label>
+                  <input id="maAnh" type="file" class="input full-w" accept="image/png,image/jpeg,image/webp" multiple />
+                </div>
+              </div>
+              <div class="ma-han-dung" id="maHanDung" hidden></div>
+              <div class="ma-gui">
+                <span class="ma-phu" id="maUocTinh">Model muse-2, 10 giây, mỗi video 2 lượt.</span>
+                <button type="button" class="btn btn-primary" id="maBtnTao">Tạo</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>API Key</h3>
+              <div id="maDsKey"></div>
+              <div class="form-row">
+                <label for="maKeyTen" id="maKeyTieuDe">Thêm key mới</label>
+                <input id="maKeyTen" class="input full-w" placeholder="Tên gợi nhớ, ví dụ: Gói thử" maxlength="60" autocomplete="off" />
+              </div>
+              <div class="form-row">
+                <input id="maKeyGiaTri" type="password" class="input full-w" placeholder="Dán API Key vào đây" autocomplete="new-password" />
+              </div>
+              <div class="ma-gui">
+                <span class="ma-phu">Key được mã hoá trên máy này, chỉ hiện 4 ký tự cuối.</span>
+                <span class="ma-nut">
+                  <button type="button" class="btn btn-sm btn-ghost" id="maBtnHuySua" hidden>Huỷ sửa</button>
+                  <button type="button" class="btn btn-sm btn-primary" id="maBtnLuuKey">Thêm key</button>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Danh sách video</h3>
+            <div id="maDsViec"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-thumb">
+        <div class="panel">
+          <h3>Ba lời nhắc thumbnail để thử A/B/C</h3>
+          <div class="grid-3">
+            <div class="form-row"><label for="thNiche">Ngách</label><select id="thNiche" class="select full-w"></select></div>
+            <div class="form-row"><label for="thSubject">Chủ thể chính</label><input id="thSubject" class="input full-w" placeholder="VD: a giant waterfall" /></div>
+            <div class="form-row"><label for="thHook">Khoảnh khắc điểm nhấn</label><input id="thHook" class="input full-w" placeholder="VD: the river plunging into the mist" /></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnGenThumbs">Sinh 3 lời nhắc</button>
+        </div>
+        <div class="cards-grid" id="thumbResults" style="margin-top:14px;"></div>
+      </section>
+
+      <section class="tab-panel" id="tab-cai-dat">
+        <div class="panel">
+          <h3>Cài đặt</h3>
+          <div class="form-row"><label for="cdMayChu">Địa chỉ máy chủ API (API Key của bạn được gửi tới đây)</label><input id="cdMayChu" class="input full-w" /></div>
+          <div class="form-row"><label for="cdThuMuc">Thư mục lưu video (để trống thì lưu trong thư mục library của app)</label><input id="cdThuMuc" class="input full-w" placeholder="VD: D:\Video" /></div>
+          <div class="ma-phu" id="cdDangDung" style="margin-bottom:10px;"></div>
+          <div class="toolbar wrap">
+            <button type="button" class="btn btn-primary" id="btnLuuCaiDat">Lưu cài đặt</button>
+            <button type="button" class="btn" id="btnMoThuMuc">Mở thư mục video</button>
+            <button type="button" class="btn btn-ghost" id="btnTatApp">Tắt app</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="appConfirmModal" style="z-index:120;">
+    <div class="modal" style="max-width:420px;">
+      <h3 id="appConfirmTitle"></h3>
+      <div id="appConfirmMsg" class="page-sub"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnAppConfirmCancel">Huỷ</button>
+        <button type="button" class="btn btn-danger" id="btnAppConfirmOk">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/cong-thuc.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

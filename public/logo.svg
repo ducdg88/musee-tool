@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1c1c22"/>
+      <stop offset="100%" stop-color="#0a0a0d"/>
+    </linearGradient>
+    <linearGradient id="goldFacet" x1="14" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="silverFacet" x1="32" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a1a1aa"/>
+    </linearGradient>
+  </defs>
+  <!-- Precision Dark Obsidian Housing -->
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bgGrad)" stroke="#32323c" stroke-width="2"/>
+  <!-- Subtle Cinema Corner Marks -->
+  <path d="M11 16V12H15M49 12H53V16M53 48V52H49M15 52H11V48" stroke="#3f3f4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Left Pillar & Center V-Prism (Silver-White) -->
+  <path d="M16 46V19.5C16 18.4 17.3 17.8 18.1 18.5L32 31.2L32 40.5L23 32.2V46H16Z" fill="url(#silverFacet)"/>
+  <!-- Right Pillar & Primary Gold Cinema Prism -->
+  <path d="M48 46V19.5C48 18.4 46.7 17.8 45.9 18.5L32 31.2V40.5L41 32.2V46H48Z" fill="url(#goldFacet)"/>
+  <!-- Center Apex Play-Diamond Accent -->
+  <polygon points="32,16 36,21.5 32,27 28,21.5" fill="url(#goldFacet)"/>
+</svg>
