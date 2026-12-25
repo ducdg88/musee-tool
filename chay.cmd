@@ -17,4 +17,4 @@ if "%NODE_EXE%"=="node" where node >nul 2>nul || (
 )
 if not defined MUSEE_MO_TRANG set "MUSEE_MO_TRANG=1"
 "%NODE_EXE%" server.js
-if errorlevel 1 pause
+if not "%errorlevel%"=="0" pause

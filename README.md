@@ -55,7 +55,7 @@ Muốn cảnh rõ và ổn định: mỗi cảnh một hành động, hành đ�
 ## Dữ liệu của bạn
 
 - Key được mã hoá bằng Windows trên máy bạn, màn hình chỉ hiện 4 ký tự cuối.
-- Bản ZIP: key, lịch sử, ngách riêng nằm trong `%LOCALAPPDATA%\MUSEE TOOL`, video nằm trong `Videos\MUSEE TOOL`. Cập nhật thì giải nén bản mới rồi mở, dữ liệu còn nguyên.
+- Bản ZIP: key, lịch sử, ngách riêng nằm trong `%LOCALAPPDATA%\MUSEE TOOL`, video nằm trong `Videos\MUSEE TOOL`. Cập nhật thì giải nén bản mới rồi mở, dữ liệu còn nguyên. Chuyển từ chạy mã nguồn sang bản ZIP: tắt app, chép mọi thứ trong `data/` sang `%LOCALAPPDATA%\MUSEE TOOL`.
 - Chạy từ mã nguồn: dữ liệu nằm trong `data/`, video trong `library/`. Git bỏ qua cả hai.
 - App chỉ nghe trên máy bạn (`127.0.0.1`) và chỉ gửi key, lời nhắc, ảnh tham chiếu tới máy chủ API ghi trong **Cài đặt**. Video được tải từ địa chỉ mà máy chủ đó trả về; nếu địa chỉ ở nơi khác thì app không gửi key kèm theo.
 
@@ -100,7 +100,7 @@ The app opens at `http://127.0.0.1:47920`. Open **Muse API** and add your key. I
 
 You can also edit a sample niche and save it as your own; the sample stays unchanged. Keep one action per scene, start mid-action, always describe the final frame, and do not ask for text or logos.
 
-**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. With the ZIP version, keys, history and your niches stay in `%LOCALAPPDATA%\MUSEE TOOL` and videos in `Videos\MUSEE TOOL`; to update, extract the new version and open it. From source they stay in `data/` and `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
+**Your data:** keys are encrypted by Windows on your machine and only the last 4 characters are shown. With the ZIP version, keys, history and your niches stay in `%LOCALAPPDATA%\MUSEE TOOL` and videos in `Videos\MUSEE TOOL`; to update, extract the new version and open it. Moving from source to the ZIP version: stop the app and copy everything in `data/` to `%LOCALAPPDATA%\MUSEE TOOL`. From source they stay in `data/` and `library/`, and git ignores both. The app listens on `127.0.0.1` only and sends your key, prompts and reference images only to the API server set in **Cài đặt**. Videos are downloaded from the address that server returns; if it is on another host, your key is not sent there.
 
 **Build the ZIP:** `npm run goi` (bundles Node.js, uses committed files only). Change or hide the buy button in `lien-ket.json`.
 

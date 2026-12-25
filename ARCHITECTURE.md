@@ -36,6 +36,7 @@ flowchart LR
 
 ## 5. Dữ liệu và luật phải giữ
 - Bản ZIP (có `runtime/node.exe`): `data/` là `%LOCALAPPDATA%\MUSEE TOOL`, `library/` là `Videos\MUSEE TOOL`. Mở bản mới thì bản cũ đang chạy tự tắt, trừ khi đang gửi hay tải video.
+- Mỗi thư mục dữ liệu chỉ một app được dùng, giữ bằng named pipe trong `server.js`. Khác thư mục dữ liệu thì chạy song song ở cổng kế.
 - `data/muse-api-keys.json`: key mã hoá DPAPI theo người dùng Windows. Không trả key thô ra giao diện hay nhật ký.
 - `data/muse-api-viec.json`: lịch sử video, app không tự xoá. `data/muse-api-anh/`: ảnh tham chiếu đã gửi, để Tạo lại. `data/ngach-rieng.json`, `data/cai-dat.json`: người dùng tự tạo.
 - Tệp trong `data/` hỏng thì báo lỗi, không ghi đè và không lùi về máy chủ API mặc định.

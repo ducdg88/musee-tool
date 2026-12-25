@@ -111,11 +111,22 @@ async function cho(viec, ten, ms = 25000) {
     fs.appendFileSync(path.join(app, 'server.js'), '\nconst x = ;\n');
     assert.strictEqual((await goi('/api/nap_lai_ma', {})).du.giuBanCu, true, 'mã lỗi thì giữ bản cũ');
     // mở lần hai khi app đang chạy (giá trị khác 1 thì không mở trình duyệt)
-    const hai = await new Promise((ok) => {
-      const q = spawn(process.execPath, [path.join(GOC, 'server.js')], { windowsHide: true, env: { ...process.env, MUSEE_PORT: cong, MUSEE_DATA_DIR: path.join(nha, 'd2'), MUSEE_LIB_DIR: '', MUSEE_MO_TRANG: 'thu' } });
-      let chu = ''; q.stdout.on('data', (d) => { chu += d; }); q.on('close', (ma) => ok({ ma, chu }));
+    const moThem = (them, xong) => new Promise((ok) => {
+      const q = spawn(process.execPath, [path.join(GOC, 'server.js')], { windowsHide: true, env: { ...process.env, MUSEE_PORT: cong, MUSEE_DATA_DIR: path.join(app, 'data'), MUSEE_LIB_DIR: '', MUSEE_MO_TRANG: 'thu', ...them } });
+      const hen = setTimeout(() => q.kill(), 25000);
+      let chu = ''; q.stdout.on('data', (d) => { chu += d; if (xong) xong(chu); }); q.on('close', (ma) => { clearTimeout(hen); ok({ ma, chu }); });
     });
-    assert(hai.ma === 0 && /đang chạy sẵn/.test(hai.chu), 'mở lần hai');
+    // cùng dữ liệu, cùng cổng hay khác cổng đều không được chạy thêm app thứ hai
+    const cungKho = await Promise.all([moThem({}), moThem({ MUSEE_PORT: await congTrong() })]);
+    for (const h of cungKho) assert(h.ma === 0 && /đang chạy sẵn/.test(h.chu), 'mở lần hai cùng dữ liệu');
+    // khác dữ liệu: chạy riêng ở cổng kế, không tắt app đang chạy
+    let daTat = false;
+    const khacKho = await moThem({ MUSEE_DATA_DIR: path.join(nha, 'd2') }, (chu) => {
+      const m = /127\.0\.0\.1:(\d+)/.exec(chu);
+      if (m && !daTat) { daTat = true; fetch(`http://127.0.0.1:${m[1]}/api/tat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {}); }
+    });
+    assert(khacKho.ma === 0 && daTat && !khacKho.chu.includes(`127.0.0.1:${cong}\n`), 'khác dữ liệu thì chạy cổng khác');
+    assert.strictEqual((await goi('/api/status')).ma, 200, 'app đang chạy không bị tắt');
     // liên kết mua key: https, mở ngoài app
     const mua = (await goi('/api/status')).du.muaKey;
     assert(/^https:\/\//.test(mua.url) && mua.nhan, 'liên kết mua key');

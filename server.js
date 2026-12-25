@@ -12,7 +12,7 @@ const CongThuc = require('./public/cong-thuc');
 
 const GOC = __dirname;
 const PHIEN_BAN = require('./package.json').version;
-const CONG = Number(process.env.MUSEE_PORT) || 47920;
+let CONG = Number(process.env.MUSEE_PORT) || 47920;
 // Gói tải về (có runtime/): dữ liệu nằm ngoài thư mục app, thay bản mới hay xoá thư mục cũ đều không mất.
 const LA_GOI = fs.existsSync(path.join(GOC, 'runtime', 'node.exe')) && Boolean(process.env.LOCALAPPDATA);
 const DATA = path.resolve(process.env.MUSEE_DATA_DIR || (LA_GOI ? path.join(process.env.LOCALAPPDATA, 'MUSEE TOOL') : path.join(GOC, 'data')));
@@ -240,6 +240,25 @@ function tatApp(res) {
   return guiJson(res, 200, { ok: true });
 }
 
+// ---------- mỗi thư mục dữ liệu chỉ một app được dùng ----------
+// Hai app cùng ghi một sổ có thể gửi một việc hai lần. Khoá là một named pipe của Windows: tiến trình tắt kiểu gì thì khoá cũng tự nhả.
+const ONG = `\\\\.\\pipe\\musee-tool-${crypto.createHash('sha256').update(DATA.toLowerCase()).digest('hex').slice(0, 16)}`;
+const khoa = net.createServer((s) => { s.on('error', () => {}); s.end(JSON.stringify({ cong: CONG, phienBan: PHIEN_BAN })); });
+const giuKhoa = () => new Promise((ok, hong) => {
+  const loiKhoa = (e) => (e.code === 'EADDRINUSE' || e.code === 'EACCES' ? ok(false) : hong(e));
+  khoa.once('error', loiKhoa);
+  khoa.listen(ONG, () => { khoa.off('error', loiKhoa); ok(true); });
+});
+const hoiAppDangGiu = () => new Promise((ok) => {
+  let chu = '';
+  const s = net.connect(ONG);
+  s.setTimeout(2000, () => s.destroy());
+  s.on('data', (d) => { chu += d; });
+  s.on('error', () => {});
+  s.on('close', () => { try { ok(JSON.parse(chu)); } catch { ok(null); } });
+});
+const ngu = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
 // ---------- F5: mã đổi thì tự mở tiến trình mới, không đổi thì chỉ tải lại trang ----------
 const bamMa = () => { const h = crypto.createHash('sha256'); for (const f of TEP_MA) h.update(fs.readFileSync(path.join(GOC, f))); return h.digest('hex'); };
 const BAM_DAU = bamMa();
@@ -270,12 +289,13 @@ function congDangMo(cong) {
   });
 }
 function moLai() {
-  const con = spawn(process.execPath, [__filename], { cwd: GOC, env: { ...process.env, MUSEE_MO_TRANG: '' }, detached: true, stdio: 'ignore', windowsHide: true });
+  const con = spawn(process.execPath, [__filename], { cwd: GOC, env: { ...process.env, MUSEE_PORT: String(CONG), MUSEE_MO_TRANG: '' }, detached: true, stdio: 'ignore', windowsHide: true });
   let hong = false;
   con.on('error', () => { hong = true; });
   con.on('exit', () => { hong = true; });
   con.unref();
   museApi.dung();
+  khoa.close();
   server.close();
   server.closeAllConnections();
   const t0 = Date.now();
@@ -288,29 +308,24 @@ function moLai() {
     if (!hong && Date.now() - t0 < 25000) return null;
     clearInterval(cho);
     con.kill();
+    for (let i = 0; i < 20 && !(await giuKhoa()); i++) await ngu(250);
+    if (!khoa.listening) { console.error('Không lấy lại được dữ liệu, app khác đang dùng.'); return process.exit(1); }
     dangNap = false;
     server.listen(CONG, '127.0.0.1');
     return museApi.chay();
   }, 250);
 }
 
-const moTrang = () => { if (process.env.MUSEE_MO_TRANG === '1') spawn('explorer.exe', [`http://127.0.0.1:${CONG}`], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); };
+const TU_MO = Boolean(process.env.MUSEE_MO_TRANG); // người dùng tự mở app, không phải tiến trình mở lại sau F5
+const moTrang = (cong) => { if (process.env.MUSEE_MO_TRANG === '1') spawn('explorer.exe', [`http://127.0.0.1:${cong}`], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); };
 
 let lanThu = 0;
-server.on('error', async (e) => {
-  // mở chay.cmd lần hai: app đã chạy sẵn thì chỉ mở trang
-  if (e.code === 'EADDRINUSE' && !lanThu && process.env.MUSEE_MO_TRANG) {
-    const s = await fetch(`http://127.0.0.1:${CONG}/api/status`, { signal: AbortSignal.timeout(3000) }).then((r) => r.json()).catch(() => null);
-    if (s && s.app === 'musee-tool' && s.phienBan !== PHIEN_BAN) {
-      // vừa mở bản khác: tắt bản đang chạy rồi thay chỗ; bản đó đang gửi hay tải video thì để yên
-      const r = await fetch(`http://127.0.0.1:${CONG}/api/tat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(5000) }).catch(() => null);
-      if (!r || !r.ok) { console.log(`Bản ${s.phienBan} đang gửi hoặc tải video. Đợi xong rồi mở lại tệp này.`); process.exitCode = 1; return null; }
-      lanThu = 1;
-      return setTimeout(() => server.listen(CONG, '127.0.0.1'), 300);
-    }
-    if (s && s.app === 'musee-tool') { console.log('App đang chạy sẵn, đã mở trang.'); moTrang(); process.exitCode = 0; return null; }
+server.on('error', (e) => {
+  // tự mở mà cổng bận (chương trình khác, hay app của người dùng Windows khác): sang cổng kế
+  if (e.code === 'EADDRINUSE' && lanThu++ < (TU_MO ? 10 : 40)) {
+    if (TU_MO) CONG += 1;
+    return setTimeout(() => server.listen(CONG, '127.0.0.1'), TU_MO ? 0 : 250);
   }
-  if (e.code === 'EADDRINUSE' && lanThu++ < 40) return setTimeout(() => server.listen(CONG, '127.0.0.1'), 250);
   console.error(e.code === 'EADDRINUSE' ? `Cổng ${CONG} đang có chương trình khác dùng. Đặt biến MUSEE_PORT để đổi cổng.` : e.message);
   return process.exit(1);
 });
@@ -318,6 +333,24 @@ server.once('listening', () => {
   museApi.chay();
   console.log(`MUSEE TOOL ${PHIEN_BAN} đang chạy: http://127.0.0.1:${CONG}\nCứ thu nhỏ cửa sổ này, đừng đóng. Muốn tắt: vào Cài đặt, bấm Tắt app.`);
   // chay.cmd bật cờ này; tiến trình mở lại khi bấm F5 thì không mở thêm trang
-  moTrang();
+  moTrang(CONG);
 });
-server.listen(CONG, '127.0.0.1');
+
+async function khoiDong() {
+  let daXinTat = false;
+  for (let i = 0; i < 60; i++) {
+    if (await giuKhoa()) return server.listen(CONG, '127.0.0.1');
+    const app = TU_MO && !daXinTat ? await hoiAppDangGiu() : null;
+    if (app && app.phienBan === PHIEN_BAN) { console.log('App đang chạy sẵn, đã mở trang.'); moTrang(app.cong); return null; }
+    if (app) {
+      // vừa mở bản khác: tắt bản đang chạy rồi thay chỗ; bản đó đang gửi hay tải video thì để yên
+      const r = await fetch(`http://127.0.0.1:${app.cong}/api/tat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(5000) }).catch(() => null);
+      if (!r || !r.ok) { console.log(`Bản ${app.phienBan} đang gửi hoặc tải video. Đợi xong rồi mở lại tệp này.`); process.exitCode = 1; return null; }
+      daXinTat = true;
+    }
+    await ngu(250);
+  }
+  console.error('Một app MUSEE TOOL khác đang dùng thư mục dữ liệu này.');
+  return process.exit(1);
+}
+khoiDong().catch((e) => { console.error(e.message); process.exit(1); });
